@@ -1,55 +1,63 @@
-- [ widgetScript](#head1)
-	- [ helloSelf.js](#head2)
-		- [1. 获取自己所在地理位置的经纬度, 然后到彩云天气获取天气令牌. 获取到信息后, 添加到脚本的 `user_config` ](#head3)
-		- [2. 配置说明, `user_config`中可以设置显示效果](#head4)
-		- [3. 显示效果](#head5)
-		- [4. 如何使用](#head6)
-- [ Tanks](#head7)
-# <span id="head1"> widgetScript</span>
+# widgetScript
 
-使用方法：
-1.你需要在你的手机上安装 Scriptable [testflight版本](https://testflight.apple.com/join/uN1vTqxk) 或者 [AppStore版本](https://apps.apple.com/cn/app/scriptable/id1405459188)
+面向 iOS / iPadOS **[Scriptable](https://apps.apple.com/cn/app/scriptable/id1405459188)** 的桌面小组件脚本仓库。
 
-2.下载你想使用的脚本, 放到scriptable中; 或者点击对应的脚本, 复制所有代码,在scriptable中创建一个新的script,将复制的代码新建的script中
+> **v2.0 已全面适配 Scriptable 1.8+（iOS 17 / 18 / 26 / 27）**：支持桌面端按钮直接交互、原生进度条与进度环、原生透明背景、免 Key 天气源、多尺寸响应式布局及离线容错缓存。
 
+## 主要特性 (`helloSelf.js` v2.0)
 
-#### <span id="head2"> helloSelf.js</span>
+- **桌面端直接交互（Scriptable 1.8）**：无需打开 App 或改代码，点击小组件右上角按钮即可一键切换 **「天气 / 诗词」** 模式、换一首诗词或刷新天气。
+- **原生进度条与进度环**：使用 Scriptable 1.8 原生 `addProgress` 绘制全年进度、今日进度、设备电量及人生进度（低版本 Scriptable 自动降级兼容）。
+- **零配置开箱即用**：默认接入免费且免 API Key 的 **Open-Meteo** 天气服务；如果你有彩云天气 Token，也可在配置中填入继续使用，且支持失败自动降级。
+- **离线缓存永不白屏**：所有网络请求自带超时保护和本地缓存，断网或接口波动时自动展示上次缓存数据。
+- **全尺寸适配**：支持 **小号 (Small)**、**中号 (Medium)**、**大号 (Large / ExtraLarge)** 以及 **锁屏小组件 (Lock Screen)**。
+- **多主题风格**：内置 `auto`（跟随系统深浅色）、`dark`（极夜深色）、`light`（清新浅色）和 `transparent`（iOS 27.2+ 原生透明背景）。
+- **App 内预览菜单**：在 Scriptable 中直接运行脚本，可预览各种尺寸的小组件、切换模式/主题或强制刷新缓存。
 
-##### <span id="head3">1. 获取自己所在地理位置的经纬度, 然后到彩云天气获取天气令牌. 获取到信息后, 添加到脚本的 `user_config` </span>
-```
-	caiyunToken:'***********',
-	userLocation: '121.6544,25.1552',
-	isShowLife:true,
-```
-##### <span id="head4">2. 配置说明, `user_config`中可以设置显示效果</span>
+## 快速开始
 
-```
- isShowWeather: 电池信息下方那一行是否展示天气信息(数据温度, 还有天气现象,eg: 大风大雨大雪等等)或者显示随机一条诗词;  true: 天气信息; false: 显示一条随机诗词;
- weatherEmoji: 只在isShowWeather为true的时候生效, weatherEmoji 为ture的时候用emoji替代文字显示天气现象
+1. 在 iPhone / iPad 上安装最新版 **[Scriptable](https://apps.apple.com/cn/app/scriptable/id1405459188)**（推荐 **1.8+** 以体验交互按钮、原生进度条和透明背景）。
+2. 复制仓库中的 [`helloSelf.js`](./helloSelf.js) 全部代码。
+3. 打开 Scriptable，点击 `+` 新建脚本并粘贴代码，保存命名为 `helloSelf`。
+4. 按需修改脚本顶部的 `USER_CONFIG`（直接不改也能开箱运行）。
+5. 回到主屏幕长按添加 Scriptable 小组件（推荐 **中号** 或 **大号**），长按编辑小组件并选择 `helloSelf`。
 
-```
+## 配置说明 (`USER_CONFIG`)
 
-##### <span id="head5">3. 显示效果</span>
+| 配置项 | 默认值 | 说明 |
+| --- | --- | --- |
+| `name` | `'两好三坏'` | 问候语中显示的昵称 |
+| `motto` | `'谦谦君子，温润如玉'` | 大号小组件副标题展示的座右铭（留空隐藏） |
+| `weatherProvider` | `'auto'` | `'auto'`（有彩云 Token 用彩云，否则用 Open-Meteo）\| `'open-meteo'` \| `'caiyun'` |
+| `caiyunToken` | `''` | 可选，[彩云天气](https://dashboard.caiyunapp.com/) API Token |
+| `location` | `{ longitude, latitude, auto: false }` | 默认手动经纬度（响应最快）；设为 `auto: true` 可自动定位并缓存 6 小时 |
+| `defaultMode` | `'weather'` | 默认模式：`'weather'`（天气）或 `'poem'`（今日诗词），桌面可一键切换 |
+| `weatherEmoji` | `false` | `false` 使用系统 SF Symbols 图标（推荐）；`true` 使用 Emoji |
+| `theme` | `'auto'` | 主题：`'auto'` \| `'dark'` \| `'light'` \| `'transparent'` |
+| `birthDate` | `''` | 填写出生日期（如 `'1998-05-20'`）开启「人生进度」显示 |
+| `lifeExpectancy` | `80` | 预期寿命（年），配合 `birthDate` 使用 |
+| `refreshIntervalMinutes` | `30` | 建议系统刷新的最短间隔（分钟） |
+| `memorialDays` | 常见节假日映射 | `MM-dd` 格式，当天问候语优先显示对应节日/纪念日 |
 
-天气显示emoji ![天气显示emoji](https://tva1.sinaimg.cn/large/007S8ZIlly1gjl6238pshj30je0cyjtz.jpg)
+### 通过小组件参数快速覆盖 (`Parameter`)
 
-显示节假日信息 ![显示节假日信息](https://tva1.sinaimg.cn/large/007S8ZIlly1gjl63i60vsj30j80awq52.jpg)
+在桌面长按编辑小组件时，可以在 **Parameter** 栏填入关键词（支持空格或逗号分隔），轻松在同一桌面上放置不同风格的多个小组件：
 
+- 模式覆盖：`weather` / `poem`
+- 主题覆盖：`auto` / `dark` / `light` / `transparent`
 
-随机一条诗词  ![随机一条诗词](https://tva1.sinaimg.cn/large/007S8ZIlly1gjl640x4cmj30j40aeq4z.jpg)
+示例：填入 `poem, transparent` 即可固定展示透明背景的诗词小组件。
 
-文字天气  
-![文字天气](https://tva1.sinaimg.cn/large/007S8ZIlly1gjl651dzy4j30j609y40f.jpg)
+## v2.0 更新日志
 
+- 适配 Scriptable 1.8：`setAction` 交互按钮、`addProgress` 线性/环形进度、`backgroundStyle = "transparent"` 原生透明背景。
+- 接入 Open-Meteo 免费天气源，移除硬编码的旧版彩云 Token，修复夜间 `CLEAR_NIGHT` 显示 `undefined` 问题。
+- 修复充电状态下电量文案被覆盖、重复的 `08-01` 纪念日键、重复文件头注释、缺少 `Script.complete()` 等历史问题。
+- 实现原 `isShowLife` TODO（支持配置出生日期展示人生进度），并新增今日进度、大号仪表盘与锁屏小组件布局。
+- 移除过时的截图裁剪方案，改为 App 内交互式预览与设置菜单。
 
+## Thanks
 
-
-##### <span id="head6">4. 如何使用</span>
-如果这个动图加载不出来, 可以把Readme下载下来, 使用这个链接去看 https://tva1.sinaimg.cn/large/007S8ZIlly1gjl6kvny2eg30d40sib2n.gif
-![git动图](https://tva1.sinaimg.cn/large/007S8ZIlly1gjl6kvny2eg30d40sib2n.gif)
-
-## <span id="head7"> Thanks</span>
-[xkerwin](https://github.com/xkerwin/Scriptbale/tree/main/Weather)
-
-
-[![Anurag's github stats](https://github-readme-stats.vercel.app/api?username=SuQiankun)](https://github.com/anuraghazra/github-readme-stats)
+- 灵感最初致谢 [xkerwin/Scriptbale](https://github.com/xkerwin/Scriptbale/tree/main/Weather)
+- 天气数据支持：[Open-Meteo](https://open-meteo.com/) & [彩云天气](https://caiyunapp.com/)
+- 诗词数据支持：[今日诗词](https://www.jinrishici.com/)
