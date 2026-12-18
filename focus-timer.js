@@ -3,7 +3,7 @@
 // icon-color: red; icon-glyph: clock;
 
 /**
- * focusTimer.js — Scriptable 1.8+ 桌面番茄钟 & 专注打卡
+ * focus-timer.js — Scriptable 1.8+ 桌面番茄钟 & 专注打卡
  *
  * 主要特性：
  * - 桌面端直接控制：无需打开 App，点击小组件即可 开始 / 暂停 / 重置 / 切换专注与休息模式
@@ -28,8 +28,8 @@ const USER_CONFIG = {
   theme: 'auto',
 };
 
-const STATE_FILE = 'focusTimer_v1_state.json';
-const NOTIF_ID = 'widgetScript_focusTimer_done';
+const STATE_FILE = 'focus-timer-v1-state.json';
+const NOTIF_ID = 'widget-script-focus-timer-done';
 
 const MODES = {
   focus: { label: '专注中', idleLabel: '准备专注', minutes: () => USER_CONFIG.focusMinutes, icon: 'flame.fill' },

@@ -3,7 +3,7 @@
 // icon-color: orange; icon-glyph: dice;
 
 /**
- * dailyDecision.js — Scriptable 1.8+ 每日决策盲盒
+ * daily-decision.js — Scriptable 1.8+ 每日决策盲盒
  *
  * 专治选择困难症！直接在 iPhone 主屏幕一键抽取：
  * - 🍜 今天吃什么（28+ 精选菜单，自动防连续重复，支持自定义）
@@ -67,7 +67,7 @@ const ORACLES = [
   { answer: '听从内心', icon: '💫', coin: '正面', note: '抛起硬币那一刻你已经有了偏向' },
 ];
 
-const STATE_FILE = 'dailyDecision_v1_state.json';
+const STATE_FILE = 'daily-decision-v1-state.json';
 
 // ============================================================================
 // 状态与抽签逻辑

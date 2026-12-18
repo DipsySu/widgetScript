@@ -3,7 +3,7 @@
 // icon-color: pink; icon-glyph: paw;
 
 /**
- * deskPet.js — Scriptable 1.8+ 桌面电子宠物
+ * desk-pet.js — Scriptable 1.8+ 桌面电子宠物
  *
  * 玩法特性：
  * - 直接在 iPhone 主屏幕点击按钮互动：喂食 / 撸一撸 / 睡觉(叫醒)
@@ -24,7 +24,7 @@ const USER_CONFIG = {
   species: 'cat',
 };
 
-const STATE_FILE = 'deskPet_v1_state.json';
+const STATE_FILE = 'desk-pet-v1-state.json';
 
 const SPECIES_STAGES = {
   cat: [

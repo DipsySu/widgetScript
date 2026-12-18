@@ -8,10 +8,12 @@
 
 | 脚本 | 名称 | 核心玩法 / 功能 | 支持尺寸 |
 | --- | --- | --- | --- |
-| [`helloSelf.js`](./helloSelf.js) | **个人仪表盘 v2.0** | 问候语、节假日提醒、免 Key 天气 / 今日诗词桌面一键切换、全年/今日/人生进度与电量 | Small / Medium / Large / 锁屏 |
-| [`deskPet.js`](./deskPet.js) | **桌面电子宠物** | 桌面直接喂食、撸一撸、哄睡觉；随真实时间消耗状态，互动攒经验升级进化 | Small / Medium / Large / 锁屏 |
-| [`focusTimer.js`](./focusTimer.js) | **桌面番茄钟** | 桌面一键开始/暂停/重置/切休息；iOS 原生实时逐秒倒计时 + 结束本地推送 + 今日目标环 | Small / Medium / Large / 锁屏 |
-| [`dailyDecision.js`](./dailyDecision.js) | **每日决策盲盒** | 专治选择困难症！桌面一键抽「今天吃什么」「今日运势签」「硬币 & 骰子」 | Small / Medium / Large |
+| [`hello-self.js`](./hello-self.js) | **个人仪表盘 v2.0** | 问候语、节假日提醒、免 Key 天气 / 今日诗词桌面一键切换、全年/今日/人生进度与电量 | Small / Medium / Large / 锁屏 |
+| [`desk-pet.js`](./desk-pet.js) | **桌面电子宠物** | 桌面直接喂食、撸一撸、哄睡觉；随真实时间消耗状态，互动攒经验升级进化 | Small / Medium / Large / 锁屏 |
+| [`focus-timer.js`](./focus-timer.js) | **桌面番茄钟** | 桌面一键开始/暂停/重置/切休息；iOS 原生实时逐秒倒计时 + 结束本地推送 + 今日目标环 | Small / Medium / Large / 锁屏 |
+| [`daily-decision.js`](./daily-decision.js) | **每日决策盲盒** | 专治选择困难症！桌面一键抽「今天吃什么」「今日运势签」「硬币 & 骰子」 | Small / Medium / Large |
+
+> 命名规范：仓库内所有脚本统一使用 `kebab-case`（短横线分隔小写，如 `hello-self.js`、`desk-pet.js`）。
 
 ---
 
@@ -28,14 +30,14 @@
 所有脚本都支持在桌面编辑小组件的 **Parameter** 栏填入主题关键词覆盖默认样式：
 - 主题：`auto`（自动深浅色）/ `dark` / `light` / `transparent`（iOS 27.2+ 原生透明背景）
 - 部分脚本支持额外模式参数（空格或逗号分隔）：
-  - `helloSelf.js`：`weather` / `poem`（例如 `poem, transparent`）
-  - `dailyDecision.js`：`food` / `fortune` / `oracle`（例如 `fortune, dark`）
+  - `hello-self.js`：`weather` / `poem`（例如 `poem, transparent`）
+  - `daily-decision.js`：`food` / `fortune` / `oracle`（例如 `fortune, dark`）
 
 ---
 
 ## 各脚本详细说明
 
-### 1. `helloSelf.js` — 个人仪表盘 v2.0
+### 1. `hello-self.js` — 个人仪表盘 v2.0
 
 - **桌面端直接交互**：右上角按钮一键切换「天气 / 诗词」、换一首诗词或刷新天气。
 - **零配置免 Key 天气**：默认使用免费的 **Open-Meteo**；若配置了 `caiyunToken` 则优先使用彩云天气并在异常时自动降级。
@@ -54,19 +56,19 @@
 | `birthDate` | `''` | 填写出生日期（如 `'1998-05-20'`）开启「人生进度」 |
 | `memorialDays` | 常见节假日 | `MM-dd` 格式，当天问候语优先展示 |
 
-### 2. `deskPet.js` — 桌面电子宠物
+### 2. `desk-pet.js` — 桌面电子宠物
 
 - **桌面互动**：点击小组件底部 **喂食 / 撸一撸 / 睡觉（叫醒）** 直接与宠物互动并弹出对话气泡。
 - **成长与物种**：支持在 `USER_CONFIG.species` 中切换 `'cat'`（小猫）、`'dog'`（小狗）、`'dragon'`（小龙），互动累积 XP 从神秘蛋一路升级进化。
 - **真实时间模拟**：饱食度、心情、精力会随真实流逝时间自然变化，睡觉时精力快速恢复。
 
-### 3. `focusTimer.js` — 桌面番茄钟
+### 3. `focus-timer.js` — 桌面番茄钟
 
 - **实时逐秒倒计时**：运行中调用 `WidgetDate.applyTimerStyle()`，主屏幕与锁屏实时跳秒。
 - **自动通知提醒**：开始计时自动预约本地通知（带提示音），暂停或重置时自动取消。
 - **每日打卡**：跨天自动重置今日完成番茄数与专注总时长，大号小组件还提供番茄进度墙。
 
-### 4. `dailyDecision.js` — 每日决策盲盒
+### 4. `daily-decision.js` — 每日决策盲盒
 
 - **三种盲盒一键切换**：
   - **今天吃什么**：内置 24+ 精选菜单（可在 `USER_CONFIG.foods` 自由增删），自动防连续抽重。

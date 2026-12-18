@@ -3,7 +3,7 @@
 // icon-color: cyan; icon-glyph: magic;
 
 /**
- * helloSelf.js v2.0 — 适配 Scriptable 1.8+ (iOS 17 / 18 / 26 / 27)
+ * hello-self.js v2.0 — 适配 Scriptable 1.8+ (iOS 17 / 18 / 26 / 27)
  *
  * 主要特性：
  * - 桌面端直接交互（Scriptable 1.8）：点击小组件内按钮即可切换「天气 / 诗词」或刷新数据
@@ -80,8 +80,8 @@ const USER_CONFIG = {
 // ============================================================================
 // 常量与状态持久化
 // ============================================================================
-const STATE_FILE = 'helloSelf_v2_state.json';
-const CACHE_FILE = 'helloSelf_v2_cache.json';
+const STATE_FILE = 'hello-self-v2-state.json';
+const CACHE_FILE = 'hello-self-v2-cache.json';
 const WEATHER_CACHE_TTL_MS = 20 * 60 * 1000; // 20 分钟
 const POEM_CACHE_TTL_MS = 60 * 60 * 1000; // 60 分钟
 const LOCATION_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 小时
