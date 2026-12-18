@@ -31,7 +31,10 @@ const REPO_CONFIG = {
 function getFileManager() {
   if (REPO_CONFIG.preferICloud) {
     try {
-      return FileManager.iCloud();
+      const fm = FileManager.iCloud();
+      // Scriptable 在调用 documentsDirectory() 时才会抛出 iCloud 不可用异常，需在此提前校验
+      fm.documentsDirectory();
+      return fm;
     } catch (err) {
       console.warn(`iCloud 不可用，回退本地存储: ${err.message}`);
     }
